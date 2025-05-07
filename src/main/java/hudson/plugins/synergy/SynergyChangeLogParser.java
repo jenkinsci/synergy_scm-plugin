@@ -5,7 +5,6 @@ import hudson.plugins.synergy.SynergyChangeLogSet.LogEntry;
 import hudson.plugins.synergy.SynergyChangeLogSet.Path;
 import hudson.scm.ChangeLogParser;
 import hudson.util.Digester2;
-import hudson.util.IOException2;
 
 import java.io.File;
 import java.io.IOException;
@@ -40,9 +39,9 @@ public class SynergyChangeLogParser extends ChangeLogParser {
 		try {
 			digester.parse(changelogFile);
 		} catch (IOException e) {
-			throw new IOException2("Failed to parse " + changelogFile, e);
+			throw new IOException("Failed to parse " + changelogFile, e);
 		} catch (SAXException e) {
-			throw new IOException2("Failed to parse " + changelogFile, e);
+			throw new IOException("Failed to parse " + changelogFile, e);
 		}
 
 		SynergyChangeLogSet set = new SynergyChangeLogSet(build, r);
